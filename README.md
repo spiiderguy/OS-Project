@@ -1,6 +1,6 @@
 #  OS Algorithm Simulator
 
-
+Instructions on how to run the web page
 ---
 
 ## Project Structure
