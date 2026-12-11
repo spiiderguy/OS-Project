@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OS Algorithm Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     SIDEBAR
+══════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>⚙️ OS Algorithm<br>Simulator</h2>
+    <p>Operating Systems Concepts</p>
+  </div>
+
+  <div class="nav-label">Navigation</div>
+  <div class="nav-item active" data-section="home">
+    <span class="icon">🏠</span> Home
+  </div>
+  <div class="nav-item" data-section="cpu">
+    <span class="icon">🖥️</span> CPU Scheduling
+  </div>
+  <div class="nav-item" data-section="memory">
+    <span class="icon">🧠</span> Memory Allocation
+  </div>
+  <div class="nav-item" data-section="page">
+    <span class="icon">📄</span> Page Replacement
+  </div>
+
+  <div class="sidebar-footer">
+    <button class="btn-exit" id="btn-exit">✕ Exit</button>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════ -->
+<main class="main">
+
+  <!-- ── HOME ── -->
+  <section class="section active" id="home">
+    <div class="home-hero">
+      <h1>OS Algorithm <span>Simulator</span></h1>
+      <p>Interactive visualizer for CPU Scheduling, Memory Allocation, and Page Replacement algorithms.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card purple" data-goto="cpu">
+        <div class="feature-card-top"></div>
+        <div class="feature-card-body">
+          <div class="feature-card-icon">🖥️</div>
+          <div class="feature-card-num">Module 01</div>
+          <h3>CPU Scheduling</h3>
+          <p>Simulate process scheduling with Gantt charts, waiting time, and turnaround time analysis.</p>
+          <div class="tags">
+            <span class="tag purple">FCFS</span>
+            <span class="tag purple">SJF</span>
+            <span class="tag purple">SRTF</span>
+            <span class="tag purple">Round Robin</span>
+          </div>
+        </div>
+      </div>
+      <div class="feature-card green" data-goto="memory">
+        <div class="feature-card-top"></div>
+        <div class="feature-card-body">
+          <div class="feature-card-icon">🧠</div>
+          <div class="feature-card-num">Module 02</div>
+          <h3>Memory Allocation</h3>
+          <p>Visualize contiguous memory allocation with fragmentation tracking and block maps.</p>
+          <div class="tags">
+            <span class="tag green">First Fit</span>
+            <span class="tag green">Best Fit</span>
+            <span class="tag green">Worst Fit</span>
+          </div>
+        </div>
+      </div>
+      <div class="feature-card amber" data-goto="page">
+        <div class="feature-card-top"></div>
+        <div class="feature-card-body">
+          <div class="feature-card-icon">📄</div>
+          <div class="feature-card-num">Module 03</div>
+          <h3>Page Replacement</h3>
+          <p>Compare page replacement algorithms side-by-side with frame state tables and fault analysis.</p>
+          <div class="tags">
+            <span class="tag amber">FIFO</span>
+            <span class="tag amber">Optimal</span>
+            <span class="tag amber">LRU</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CPU SCHEDULING ── -->
+  <section class="section" id="cpu">
+    <div class="section-header">
+      <h1>🖥️ CPU Scheduling</h1>
+      <p>Add processes and simulate scheduling algorithms with Gantt chart visualization.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Select Algorithm</div>
+      <div class="algo-pills">
+        <button class="algo-pill active" data-algo="fcfs">FCFS</button>
+        <button class="algo-pill" data-algo="sjf">SJF (Non-Preemptive)</button>
+        <button class="algo-pill" data-algo="srtf">SRTF (Preemptive)</button>
+        <button class="algo-pill" data-algo="rr">Round Robin</button>
+      </div>
+      <div class="form-row" id="rr-quantum-row" style="display:none">
+        <div class="form-group">
+          <label>Time Quantum</label>
+          <input type="number" id="quantum" value="2" min="1" style="width:100px"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Process Table</div>
+      <div class="overflow-x">
+        <table class="process-table w-full">
+          <thead>
+            <tr>
+              <th>Process</th>
+              <th>Arrival Time</th>
+              <th>Burst Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="cpu-process-tbody">
+            <tr data-pid="1">
+              <td><span class="badge badge-purple">P1</span></td>
+              <td><input type="number" value="0" min="0" class="at-input"></td>
+              <td><input type="number" value="8" min="1" class="bt-input"></td>
+              <td><button class="btn btn-danger" onclick="removeCpuRow(this)">✕</button></td>
+            </tr>
+            <tr data-pid="2">
+              <td><span class="badge badge-purple">P2</span></td>
+              <td><input type="number" value="1" min="0" class="at-input"></td>
+              <td><input type="number" value="4" min="1" class="bt-input"></td>
+              <td><button class="btn btn-danger" onclick="removeCpuRow(this)">✕</button></td>
+            </tr>
+            <tr data-pid="3">
+              <td><span class="badge badge-purple">P3</span></td>
+              <td><input type="number" value="2" min="0" class="at-input"></td>
+              <td><input type="number" value="9" min="1" class="bt-input"></td>
+              <td><button class="btn btn-danger" onclick="removeCpuRow(this)">✕</button></td>
+            </tr>
+            <tr data-pid="4">
+              <td><span class="badge badge-purple">P4</span></td>
+              <td><input type="number" value="3" min="0" class="at-input"></td>
+              <td><input type="number" value="5" min="1" class="bt-input"></td>
+              <td><button class="btn btn-danger" onclick="removeCpuRow(this)">✕</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button class="btn btn-ghost" id="btn-add-process">+ Add Process</button>
+        <button class="btn btn-primary" id="btn-run-cpu">▶ Run Simulation</button>
+        <button class="btn btn-ghost" id="btn-reset-cpu">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- Output -->
+    <div id="cpu-output" style="display:none">
+      <div class="card">
+        <div class="card-title">📊 Gantt Chart (Visual)</div>
+        <div class="gantt-visual" id="gantt-visual"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 Gantt Chart (Tabulated)</div>
+        <div class="overflow-x" id="gantt-table"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📈 Results</div>
+        <div class="overflow-x" id="cpu-result-table"></div>
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-label">Avg Waiting Time</div>
+            <div class="metric-value" id="avg-wt">—</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Avg Turnaround Time</div>
+            <div class="metric-value" id="avg-tat">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MEMORY ALLOCATION ── -->
+  <section class="section" id="memory">
+    <div class="section-header">
+      <h1>🧠 Memory Allocation</h1>
+      <p>Simulate contiguous memory allocation strategies.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Configuration</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Algorithm</label>
+          <select id="mem-algo">
+            <option value="first">First Fit</option>
+            <option value="best">Best Fit</option>
+            <option value="worst">Worst Fit</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex:1;min-width:220px">
+          <label>Memory Blocks (KB, comma-separated)</label>
+          <input type="text" id="mem-blocks" value="100, 500, 200, 300, 600"/>
+        </div>
+        <div class="form-group" style="flex:1;min-width:220px">
+          <label>Process Sizes (KB, comma-separated)</label>
+          <input type="text" id="mem-processes" value="212, 417, 112, 426"/>
+        </div>
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button class="btn btn-primary" id="btn-run-mem">▶ Allocate Memory</button>
+        <button class="btn btn-ghost" id="btn-reset-mem">↺ Reset</button>
+      </div>
+    </div>
+
+    <div id="mem-output" style="display:none">
+      <div class="card">
+        <div class="card-title">🗺️ Memory Map</div>
+        <div class="memory-visual" id="mem-visual"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 Allocation Table</div>
+        <div class="overflow-x" id="mem-table"></div>
+        <div class="metrics-row mt-4" id="mem-stats"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE REPLACEMENT ── -->
+  <section class="section" id="page">
+    <div class="section-header">
+      <h1>📄 Page Replacement</h1>
+      <p>Simulate and compare FIFO, Optimal, and LRU page replacement algorithms.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Configuration</div>
+      <div class="form-row">
+        <div class="form-group" style="flex:1;min-width:280px">
+          <label>Reference String (space or comma-separated)</label>
+          <input type="text" id="pr-ref" value="7 0 1 2 0 3 0 4 2 3 0 3 0 3 2 1 2 0 1 7 0 1"/>
+        </div>
+        <div class="form-group">
+          <label>Number of Frames</label>
+          <input type="number" id="pr-frames" value="3" min="1" max="10" style="width:100px"/>
+        </div>
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button class="btn btn-primary" id="btn-run-pr">▶ Simulate</button>
+        <button class="btn btn-ghost" id="btn-reset-pr">↺ Reset</button>
+      </div>
+    </div>
+
+    <div id="pr-output" style="display:none">
+      <div class="card">
+        <div class="card-title">Frame State Table</div>
+        <div class="pr-tabs">
+          <button class="pr-tab active" data-tab="fifo">FIFO</button>
+          <button class="pr-tab" data-tab="opt">Optimal (OPT)</button>
+          <button class="pr-tab" data-tab="lru">LRU</button>
+        </div>
+        <div class="overflow-x" id="pr-frame-table"></div>
+        <p class="text-sm text-muted mt-4">
+          <span class="badge badge-red">F</span> = Page Fault &nbsp;
+          <span class="badge badge-green">H</span> = Page Hit
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 Algorithm Comparison</div>
+        <div id="pr-summary"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- EXIT MODAL -->
+<div class="modal-overlay" id="exit-modal">
+  <div class="modal">
+    <h3>Exit Simulator?</h3>
+    <p>Are you sure you want to close the OS Algorithm Simulator?</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="btn-cancel-exit">Cancel</button>
+      <button class="btn btn-danger" id="btn-confirm-exit">Exit</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
