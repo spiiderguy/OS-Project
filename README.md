@@ -18,16 +18,42 @@ os-simulator/
 ## How to Run
 
 > **No compilation or installation required.** This is a pure client-side web app.
+If you received this project as a `.zip` archive, **extract all files into a single folder first** so that `index.html`, `style.css`, and `app.js` stay together in the same directory.
 
-###  — Paste path in browser (Recommended)
+### Method 1 — Double-Click `index.html` (Easiest)
 
-1. Open **Chrome**, **Safari**, **Firefox**, or any modern browser
-2. Click the **address bar**
-3. Paste the following and press **Enter**:
+1. Open the `os-simulator` folder in **File Explorer** (Windows), **Finder** (macOS), or your file manager (Linux)
+2. Double-click **`index.html`** — it will open in your default browser (Chrome, Edge, Safari, or Firefox)
+   *(You can also drag and drop `index.html` into an open browser window, or right-click → **Open With** → select your browser.)*
+
+### Method 2 — Open from Terminal / Command Prompt
+
+Navigate into the folder containing `index.html` and run the command for your OS:
+
+```bash
+
+cd path/to/os-simulator
 
 ```
-file:///Users/kurtschrute/.gemini/antigravity/scratch/os-simulator/index.html
+
+- **macOS:** `open index.html`
+- **Windows:** `start index.html`
+- **Linux:** `xdg-open index.html`
+
+### Method 3 — Local Web Server (Optional)
+
+If you prefer running over `http://localhost`:
+
+```bash
+
+cd path/to/os-simulator
+
+
+python3 -m http.server 8000
+
 ```
+
+Then visit `http://localhost:8000` in your browser.
 
 
 ---
