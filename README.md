@@ -19,7 +19,7 @@ os-simulator/
 
 > **No compilation or installation required.** This is a pure client-side web app.
 
-### Method 1 — Paste path in browser (Recommended)
+###  — Paste path in browser (Recommended)
 
 1. Open **Chrome**, **Safari**, **Firefox**, or any modern browser
 2. Click the **address bar**
