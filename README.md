@@ -30,20 +30,5 @@ os-simulator/
 file:///Users/kurtschrute/.gemini/antigravity/scratch/os-simulator/index.html
 ```
 
-### Method 2 — Go to Folder via Finder
-
-1. Open **Finder**
-2. Press `⌘ + Shift + G` (Go to Folder)
-3. Paste the path below and press **Go**:
-
-```
-/Users/kurtschrute/.gemini/antigravity/scratch/os-simulator
-```
-
-4. Double-click `index.html`
-
-### Method 3 — Show Hidden Files in Finder
-
-Press `⌘ + Shift + .` while Finder is open to toggle hidden files, then navigate to the `.gemini` folder.
 
 ---
