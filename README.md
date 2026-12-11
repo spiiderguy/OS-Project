@@ -1,6 +1,5 @@
 #  OS Algorithm Simulator
 
-An interactive, browser-based simulator for core Operating System algorithms — built with vanilla HTML, CSS, and JavaScript. No installation, no server, no dependencies.
 
 ---
 
